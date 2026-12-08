@@ -8,6 +8,9 @@ import os
 LINE = "One commit is all it takes: make.fun bounties are free to enter and pay real USDC from escrow \u2014 your next push could be the one that pays."
 
 
+MAX_CHARS = 160
+
+
 def entry_output_path():
     """Return the entry output path, honouring MAKEFUN_OUTPUT_DIR."""
     base = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
@@ -24,8 +27,8 @@ def validate_line(line):
         raise TypeError("entry line must be a string")
     if not line.strip():
         raise ValueError("entry line must not be blank")
-    if len(line) > 160:
-        raise ValueError("entry line must be at most 160 characters")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"entry line must be at most {MAX_CHARS} characters")
     if "\n" in line or "\r" in line:
         raise ValueError("entry line must be a single line")
     return line
